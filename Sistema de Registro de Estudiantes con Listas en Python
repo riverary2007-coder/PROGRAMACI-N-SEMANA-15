@@ -1,0 +1,59 @@
+# Lista para guardar estudiantes
+estudiantes = []
+
+# MOSTRAR
+def mostrar():
+    print("Lista de estudiantes")
+    if len(estudiantes) == 0:
+        print("No hay estudiantes registrados")
+    else:
+        for i, nombre in enumerate(estudiantes, start=1):
+            print(f"{i}. {nombre}")
+
+# AGREGAR
+def agregar():
+    nombre = input("Ingrese el nombre del estudiante: ")
+    estudiantes.append(nombre)
+    print("Estudiante agregado")
+
+# BUSCAR
+def buscar():
+    nombre = input("Ingrese el nombre a buscar: ")
+    if nombre in estudiantes:
+        print("Estudiante encontrado")
+    else:
+        print("No existe ese estudiante")
+
+# ELIMINAR
+def eliminar():
+    nombre = input("Ingrese el nombre a eliminar: ")
+    if nombre in estudiantes:
+        estudiantes.remove(nombre)
+        print("Estudiante eliminado")
+    else:
+        print("No existe ese estudiante")
+
+# MENÚ
+while True:
+    print("===== REGISTRO DE ESTUDIANTES =====")
+    print("1. Mostrar estudiantes")
+    print("2. Agregar estudiante")
+    print("3. Buscar estudiante")
+    print("4. Eliminar estudiante")
+    print("5. Salir")
+
+    opcion = input("Elige una opción: ")
+
+    if opcion == "1":
+        mostrar()
+    elif opcion == "2":
+        agregar()
+    elif opcion == "3":
+        buscar()
+    elif opcion == "4":
+        eliminar()
+    elif opcion == "5":
+        print("Saliendo....")
+        break
+    else:
+        print("Opción inválida")
